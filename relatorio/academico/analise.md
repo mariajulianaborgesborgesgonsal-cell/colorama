@@ -1,5 +1,31 @@
 # Análise de software e testes do Colorama
 
+## Introdução
+
+Em aplicações de linha de comando, cores e estilos podem distinguir informações, alertas e erros. A interpretação das sequências ANSI depende dos recursos do terminal. A biblioteca Python Colorama atua nessa fronteira ao permitir o uso de sequências ANSI e, em cenários de compatibilidade, convertê-las em operações do console do Windows. Este trabalho investiga como a suíte automatizada do projeto exercita esse comportamento e em que medida novos testes podem ampliar a cobertura e a detecção de alterações de comportamento.
+
+### Justificativa
+
+O Colorama oferece um caso real de manutenção de software de código aberto com escopo suficiente para combinar leitura de código, execução de testes e análise de métricas. A coexistência de conversão ANSI, manipulação de fluxos e chamadas à API Win32 permite examinar tanto a lógica isolada quanto as fronteiras de integração. A adoção de uma revisão fixa permite atribuir as diferenças medidas à ampliação da suíte, pois o código de produção é o mesmo nas duas fases.
+
+### Objetivo geral
+
+Avaliar a suíte automatizada e a testabilidade do Colorama em uma versão fixa e verificar o efeito de uma contribuição de testes sobre a cobertura e a detecção de mutantes.
+
+### Objetivos específicos
+
+1. Reproduzir o build e a execução da suíte de referência e classificar os testes por nível.
+2. Medir C0 e C1, calcular LCOM, CBO e complexidade ciclomática e explicitar os critérios de cálculo.
+3. Examinar uma amostra de métodos de teste à luz de FIRST e da classificação de dublês de Meszaros.
+4. Identificar uma dificuldade de teste isolado, propor uma refatoração e acrescentar testes a um método pouco coberto.
+5. Comparar a cobertura e a detecção de mutantes antes e depois dos novos testes.
+
+### Metodologia
+
+Realizou-se um estudo de caso com análise estática e dinâmica. A revisão de referência foi exportada da tag versao-analise. A suíte foi executada com unittest no Windows 11, com Python 3.14.3 e terminal interativo. A cobertura foi medida com coverage.py 7.18.0, separando linhas executáveis de saídas de decisão. A classificação da pirâmide e a leitura qualitativa foram fundamentadas na inspeção dos testes. As métricas estruturais foram calculadas por inspeção da árvore sintática, com os critérios explicitados na Etapa 4.
+
+Adicionaram-se quatro testes para WinTerm.erase_line. A suíte e a cobertura foram medidas novamente, sob as mesmas condições e com o mesmo código de produção. Para avaliar as asserções, aplicaram-se dez mutações dirigidas em cópias separadas das duas fases.
+
 ## Contribuições registradas no Git
 
 Maria Juliana Borges, registrada como juliana no commit original, documentou o build e a execução da suíte na Etapa 1 (relatorio/etapa1.md, e369f07). Evelyn Barbosa elaborou e complementou a medição e a interpretação de C0 e C1 na Etapa 3 (relatorio/etapa3.md, 655d0c2 e 203d69d). Yasmin Rodrigues analisou a testabilidade de WinTerm.erase_line e propôs a extração do cálculo para uma função pura na Etapa 6 (relatorio/etapa6.md, f7a3733).
@@ -16,7 +42,7 @@ O grupo pode defender o tamanho adequado por dois critérios: a revisão integra
 
 ## 1. Build, instalação e suíte
 
-O build gerou o sdist e a wheel pelo backend Hatchling. Instalei a wheel em um ambiente virtual separado, validei a importação a partir de site-packages e executei os 52 testes empacotados com sucesso. Para medir a cobertura da suíte de referência, usei o código exportado da tag, com o caminho de importação registrado no log.
+O build gerou o sdist e a wheel pelo backend Hatchling. A wheel foi instalada em um ambiente virtual separado. A importação a partir de site-packages foi validada e os 52 testes empacotados passaram. A cobertura da suíte de referência foi medida a partir do código exportado da tag, com o caminho de importação registrado no log.
 
 No Windows 11 10.0.26300, Python 3.14.3 x64, a compilação de bytecode terminou com código zero. O unittest descobriu e passou os 52 testes, sem falhas, erros ou pulos. Os tempos de cada execução estão nos logs. O setup de dez testes de inicialização exige stdout ligado a um terminal interativo. Uma execução preliminar com stdout redirecionado pulou esses dez testes. O runner grava as mensagens de unittest em arquivo mantendo stdout como TTY.
 
@@ -64,7 +90,7 @@ Na análise de Yasmin Rodrigues, WinTerm.erase_line depende diretamente do módu
 
 ## 7. Novos testes e comparação
 
-Escolhi WinTerm.erase_line porque o comando de apagar linha é relevante para aplicações de terminal e a cobertura inicial era 0/16 comandos e 0/8 saídas de decisão. Os quatro novos testes incluem apagar a partir do cursor, apagar antes do cursor pelo stderr, apagar a linha inteira e ignorar um modo inválido. Um stub fornece buffer de 80 colunas, cursor em (12, 5) e atributo 7. Os mocks verificam destino, espaços, atributo, coordenada e comprimento. O cenário inválido verifica ausência das duas escritas.
+WinTerm.erase_line foi selecionado porque o comando de apagar linha é relevante para aplicações de terminal e a cobertura inicial era 0/16 comandos e 0/8 saídas de decisão. Os quatro novos testes incluem apagar a partir do cursor, apagar antes do cursor pelo stderr, apagar a linha inteira e ignorar um modo inválido. Um stub fornece buffer de 80 colunas, cursor em (12, 5) e atributo 7. Os mocks verificam destino, espaços, atributo, coordenada e comprimento. O cenário inválido verifica ausência das duas escritas.
 
 A verificação final aprovou os quatro testes em execução isolada e os 56 testes na suíte completa, sem pulos. O método passou a 16/16 comandos e 8/8 saídas. No pacote, a melhoria foi de 16 comandos e 8 saídas: C0 subiu de 73,60% para 76,69% (+3,08 pontos percentuais calculados sem arredondamento intermediário) e C1 subiu de 52,08% para 57,64% (+5,56 pontos). O ganho ficou em winterm.py. Nenhum defeito foi evidenciado pelos quatro casos. O resultado demonstra a lógica e a interação esperada na fronteira simulada. A operação física no console exigiria validação adicional.
 
@@ -76,16 +102,24 @@ A suíte inicial detectou 0/10 e a ampliada 9/10 no escore bruto. O sobrevivente
 
 Cobertura informa que um trecho foi percorrido. Mutação indica se o oráculo percebeu a alteração escolhida. M03 troca 80 − 12 por 80 e é detectado porque a asserção exige 68. Mesmo com C0 e C1 de 100% no método, M10 sobrevive. A matriz de mutantes e os vinte logs permitem verificar a comparação caso a caso.
 
+## Conclusão
+
+A avaliação da versão fixa identificou uma suíte concentrada em testes de unidade e de integração. A leitura qualitativa mostrou que o valor diagnóstico dos testes depende do que suas asserções verificam. No método WinTerm.erase_line, a cobertura inicial nula indicou uma lacuna concreta. Os quatro testes adicionados verificaram a seleção do fluxo, o cálculo das regiões e as chamadas esperadas à API simulada, além da ausência de escrita para um modo inválido.
+
+Com a ampliação, a suíte passou de 52 para 56 testes aprovados. O método atingiu 16 de 16 linhas executáveis e 8 de 8 saídas de decisão contabilizadas. No pacote, C0 passou de 73,60% para 76,69% e C1 de 52,08% para 57,64%. No experimento de mutação, a suíte ampliada detectou nove das dez alterações dirigidas, enquanto a suíte inicial não detectou nenhuma. O mutante sobrevivente preserva o comportamento para os modos inteiros usados pelo conversor, o que explica a diferença entre a cobertura integral do método e o escore bruto de mutação.
+
+Os resultados se aplicam à revisão fixa, ao ambiente e aos cenários estudados. Os testes com dublês sustentam conclusões sobre a lógica e o contrato com a API, enquanto a verificação do efeito físico em diferentes consoles exigiria outro desenho experimental. A refatoração proposta evidencia como a extração de um cálculo determinístico facilitaria o teste isolado. Permanecem pendentes a confirmação da reserva do projeto na turma e a validação, com o material da disciplina, das definições aplicadas a LCOM, CBO e complexidade ciclomática.
+
 ## Referências
 
-Colorama. Repositório upstream e revisão analisada. https://github.com/tartley/colorama/tree/841634ed2a0da5d5ac2d867db533da8131266cb2
+CHIDAMBER, Shyam R.; KEMERER, Chris F. A metrics suite for object oriented design. **IEEE Transactions on Software Engineering**, [S. l.], v. 20, n. 6, p. 476–493, jun. 1994. DOI: 10.1109/32.295895. Disponível em: https://doi.org/10.1109/32.295895. Acesso em: 9 dez. 2026.
 
-Click. Histórico oficial de mudanças. https://github.com/pallets/click/blob/main/CHANGES.md
+COVERAGE.PY. **Branch coverage measurement**. In: COVERAGE.PY. **Coverage.py 7.18.0 documentation**. [S. l.], [2026]. Disponível em: https://coverage.readthedocs.io/en/latest/branch.html. Acesso em: 9 dez. 2026.
 
-Coverage.py. Branch coverage measurement. https://coverage.readthedocs.io/en/latest/branch.html
+HARTLEY, Jonathan et al. **Colorama**. [S. l.]: GitHub, 2026. Repositório de código-fonte, revisão 841634ed2a0da5d5ac2d867db533da8131266cb2. Disponível em: https://github.com/tartley/colorama/tree/841634ed2a0da5d5ac2d867db533da8131266cb2. Acesso em: 8 dez. 2026.
 
-Chidamber, S. R.; Kemerer, C. F. A Metrics Suite for Object Oriented Design. IEEE Transactions on Software Engineering, 1994. https://doi.org/10.1109/32.295895
+MCCABE, Thomas J. A complexity measure. **IEEE Transactions on Software Engineering**, [S. l.], v. SE-2, n. 4, p. 308–320, dez. 1976. DOI: 10.1109/TSE.1976.233837. Disponível em: https://doi.org/10.1109/TSE.1976.233837. Acesso em: 9 dez. 2026.
 
-McCabe, T. J. A Complexity Measure. IEEE Transactions on Software Engineering, 1976. https://doi.org/10.1109/TSE.1976.233837
+MESZAROS, Gerard. **xUnit test patterns**: refactoring test code. Upper Saddle River: Addison-Wesley, 2007. Disponível em: https://ptgmedia.pearsoncmg.com/images/9780131495050/samplechapter/0131495054_CH23.pdf. Acesso em: 9 dez. 2026. Excerto do capítulo 23.
 
-Meszaros, G. xUnit Test Patterns. Addison-Wesley, 2007. https://ptgmedia.pearsoncmg.com/images/9780131495050/samplechapter/0131495054_CH23.pdf
+PALLETS. **Changes**. In: PALLETS. **Click**. [S. l.]: GitHub, [2026]. Disponível em: https://github.com/pallets/click/blob/main/CHANGES.md. Acesso em: 9 dez. 2026.

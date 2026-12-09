@@ -1,4 +1,5 @@
 """Gera relatório, roteiro, gráficos e apresentação a partir das evidências locais."""
+import argparse
 import csv
 from collections import Counter
 from pathlib import Path
@@ -10,13 +11,16 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.util import Inches, Pt
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import cm
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import (
     Image as PdfImage, PageBreak, Paragraph, Preformatted, SimpleDocTemplate,
     Spacer, Table, TableStyle,
 )
+from reportlab.platypus.tableofcontents import TableOfContents
 
 
 PASTA = Path(__file__).resolve().parents[1] / "relatorio/academico"
@@ -25,6 +29,9 @@ VERDE = "#087C70"
 CINZA = "#516779"
 CLARO = "#EEF5F6"
 BRANCO = "#FFFFFF"
+LARGURA_RELATORIO = A4[0] - 5 * cm - 12
+TITULO_RELATORIO = "Análise de software e testes do Colorama"
+INTEGRANTES = ("Maria Juliana Borges", "Evelyn Barbosa", "Yasmin Rodrigues")
 
 
 def tabela_csv(nome):
@@ -124,7 +131,8 @@ def estilos():
 
 def paragrafo(linha, estilo):
     texto = escape(linha.replace("`", ""))
-    texto = re.sub(r"(https://[^ ]+)", r'<link href="\1" color="#087C70">\1</link>', texto)
+    texto = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", texto)
+    texto = re.sub(r"(https://[^\s<]*[^\s<.])", r'<link href="\1" color="#087C70">\1</link>', texto)
     return Paragraph(texto, estilo)
 
 
@@ -142,7 +150,10 @@ def markdown(texto, est):
                 paragrafo_pendente()
                 codigo = []
             else:
-                elementos.append(Preformatted("\n".join(codigo), est["Codigo"], maxLineLength=103))
+                estilo = est["Codigo"]
+                largura = LARGURA_RELATORIO if "CAPA" in est else 470
+                limite = int(largura / stringWidth("M", estilo.fontName, estilo.fontSize))
+                elementos.append(Preformatted("\n".join(codigo), estilo, maxLineLength=limite))
                 codigo = None
         elif codigo is not None:
             codigo.append(linha)
@@ -168,7 +179,8 @@ def markdown(texto, est):
 
 def tabela_pdf(colunas, linhas, larguras, est, margem=5):
     dados_tabela = [[paragrafo(str(c), est["CabecalhoTabela"]) for c in colunas]]
-    dados_tabela.extend([[paragrafo(str(c), est["Celula"]) for c in linha] for linha in linhas])
+    dados_tabela.extend([[c if isinstance(c, Paragraph) else paragrafo(str(c), est["Celula"])
+                          for c in linha] for linha in linhas])
     t = Table(dados_tabela, colWidths=larguras, repeatRows=1, hAlign="LEFT")
     t.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(AZUL)),
@@ -178,6 +190,96 @@ def tabela_pdf(colunas, linhas, larguras, est, margem=5):
         ("BOTTOMPADDING", (0, 0), (-1, -1), margem),
     ]))
     return t
+
+
+def estilos_relatorio():
+    est = estilos()
+    normal = est["Normal"]
+    normal.fontName = "Times-Roman"
+    normal.fontSize = 11.5
+    normal.leading = 15.5
+    normal.alignment = TA_JUSTIFY
+    normal.textColor = colors.HexColor("#17232A")
+    normal.spaceAfter = 7
+    est["Heading1"].spaceBefore = 14
+    est["Heading1"].spaceAfter = 10
+    est["Heading2"].spaceBefore = 9
+    est["Heading2"].spaceAfter = 5
+    est["Celula"].fontSize = 8.5
+    est["Celula"].leading = 11
+    est.add(ParagraphStyle("CAPA", parent=normal, alignment=TA_CENTER, fontName="Helvetica",
+                           leading=19, spaceAfter=0))
+    est.add(ParagraphStyle("CAPA_TITULO", parent=est["CAPA"], fontName="Helvetica-Bold",
+                           fontSize=25, leading=32, textColor=colors.HexColor(AZUL)))
+    est.add(ParagraphStyle("Natureza", parent=normal, leftIndent=LARGURA_RELATORIO / 2,
+                           fontSize=11, leading=15, alignment=TA_LEFT))
+    est.add(ParagraphStyle("IndicadorFIRST", parent=est["Celula"], splitLongWords=False))
+    est.add(ParagraphStyle("Referencia", parent=normal, alignment=TA_LEFT,
+                           leading=14, spaceAfter=12))
+    return est
+
+
+class DocumentoAcademico(SimpleDocTemplate):
+    def afterFlowable(self, elemento):
+        if hasattr(elemento, "entrada_sumario"):
+            nivel, texto, chave = elemento.entrada_sumario
+            self.canv.bookmarkPage(chave)
+            self.canv.addOutlineEntry(texto, chave, level=nivel)
+            self.notify("TOCEntry", (nivel, escape(texto), self.page - 1, chave))
+
+
+def titulo_sumario(texto, est, nivel=0):
+    elemento = paragrafo(texto, est["Heading1" if nivel == 0 else "Heading2"])
+    chave = re.sub(r"[^\w]+", "-", texto).strip("-")
+    elemento.entrada_sumario = nivel, texto, chave
+    return elemento
+
+
+def abertura_relatorio(est):
+    elementos = [
+        paragrafo("INSTITUTO FEDERAL DO PIAUÍ — IFPI", est["CAPA"]),
+        paragrafo("CAMPUS PICOS", est["CAPA"]),
+        paragrafo("Curso de Análise e Desenvolvimento de Sistemas", est["CAPA"]),
+        Spacer(1, 64),
+        *[paragrafo(nome, est["CAPA"]) for nome in INTEGRANTES],
+        Spacer(1, 108),
+        paragrafo(TITULO_RELATORIO, est["CAPA_TITULO"]),
+        Spacer(1, 163),
+        paragrafo("Picos – PI", est["CAPA"]),
+        paragrafo("2026", est["CAPA"]),
+        PageBreak(),
+        *[paragrafo(nome, est["CAPA"]) for nome in INTEGRANTES],
+        Spacer(1, 149),
+        paragrafo(TITULO_RELATORIO, est["CAPA_TITULO"]),
+        Spacer(1, 35),
+        paragrafo("Relatório acadêmico apresentado ao curso de Análise e Desenvolvimento de "
+                  "Sistemas do Instituto Federal do Piauí — IFPI, Campus Picos, como parte "
+                  "de uma atividade de análise de software e testes.", est["Natureza"]),
+        Spacer(1, 159),
+        paragrafo("Picos – PI", est["CAPA"]),
+        paragrafo("2026", est["CAPA"]),
+        PageBreak(),
+        paragrafo("SUMÁRIO", est["CAPA_TITULO"]),
+        Spacer(1, 20),
+    ]
+    sumario = TableOfContents()
+    sumario.dotsMinLevel = 0
+    sumario.levelStyles = [
+        ParagraphStyle("SumarioSecao", parent=est["Normal"], alignment=TA_LEFT,
+                       fontSize=11, leading=16, spaceBefore=4, spaceAfter=0),
+        ParagraphStyle("SumarioSubsecao", parent=est["Normal"], alignment=TA_LEFT,
+                       fontSize=10, leading=14, leftIndent=18, spaceAfter=0),
+    ]
+    return elementos + [sumario, PageBreak()]
+
+
+def metodo_tabela(nome, largura, est, comportamento=""):
+    largura_util = largura - 16
+    tamanho = min(8.8, largura_util / stringWidth(nome, "Courier-Bold", 1))
+    texto = f'<font face="Courier-Bold" size="{tamanho:.2f}">{escape(nome)}</font>'
+    if comportamento:
+        texto += "<br/>" + escape(comportamento)
+    return Paragraph(texto, est["Celula" if comportamento else "IndicadorFIRST"])
 
 
 def pdf_imagem(caminho, largura=490):
@@ -209,11 +311,11 @@ def linha_cobertura(cobertura, fase, unidade):
 
 
 def relatorio(cobertura, imagens):
-    est = estilos()
+    est = estilos_relatorio()
     analise = (PASTA / "analise.md").read_text(encoding="utf-8")
     partes = re.split(r"(?m)(?=^## )", analise)
-    elementos = markdown(partes[0], est)
-    elementos += markdown(
+    elementos = abertura_relatorio(est)
+    resumo = markdown(
         "Relatório de atividade acadêmica · versão fixa e contribuição de testes\n\n"
         "Resultados principais. A suíte passou de 52 para 56 testes aprovados. "
         "No pacote, C0 foi de 73,60% a 76,69% e C1 foi de 52,08% a 57,64%. "
@@ -224,28 +326,59 @@ def relatorio(cobertura, imagens):
         est,
     )
     for parte in partes[1:]:
-        if parte.startswith(("## 2.", "## 3.", "## 4.", "## 5.", "## 6.", "## 7.", "## Bônus")):
+        cabecalho, _, corpo = parte.partition("\n")
+        etapa = re.match(r"## (\d+)\. (.+)", cabecalho)
+        if etapa:
+            numero = int(etapa[1])
+            titulo = f"{numero + 3} Etapa {numero} – {etapa[2]}"
+        else:
+            titulo = {
+                "## Introdução": "1 Introdução",
+                "## Contribuições registradas no Git": "2 Contribuições registradas no Git",
+                "## Bônus. Teste de mutação": "11 Bônus – Teste de mutação",
+                "## Conclusão": "12 Conclusão",
+                "## Referências": "Referências",
+            }[cabecalho]
+        if parte.startswith(("## Contribuições", "## 1.", "## 3.", "## 4.", "## 6.",
+                             "## Bônus", "## Conclusão", "## Referências")):
             elementos.append(PageBreak())
-        elementos.extend(markdown(parte, est))
+        elementos.append(titulo_sumario(titulo, est))
+        if titulo == "1 Introdução":
+            subsecoes = re.split(r"(?m)(?=^### )", corpo)
+            elementos.extend(markdown(subsecoes[0], est))
+            for i, subsecao in enumerate(subsecoes[1:], 1):
+                subtitulo, _, texto = subsecao.partition("\n")
+                elementos.append(titulo_sumario(f"1.{i} {subtitulo[4:]}", est, 1))
+                elementos.extend(markdown(texto, est))
+        elif titulo == "Referências":
+            elementos.extend(paragrafo(ref, est["Referencia"]) for ref in corpo.strip().split("\n\n"))
+        else:
+            elementos.extend(markdown(corpo, est))
+        if titulo.startswith("2 Contribuições"):
+            elementos.extend(resumo)
         if parte.startswith("## 2."):
-            elementos.append(pdf_imagem(imagens["pirâmide"]))
+            elementos.append(pdf_imagem(imagens["pirâmide"], LARGURA_RELATORIO))
         if parte.startswith("## 3."):
             linhas = [(u, *linha_cobertura(cobertura, "base", u))
                       for fase, u in cobertura if fase == "base"]
-            elementos.append(tabela_pdf(("Unidade na base", "C0", "C1"), linhas, [150, 172, 172], est))
+            elementos.append(tabela_pdf(("Unidade na base", "C0", "C1"), linhas, [149, 143, 143], est))
         if parte.startswith("## 4."):
-            classes = [(r["classe"], r["métodos"], r["LCOM"] or "—", r["CBO"], r["tipos acoplados"] or "—")
+            classes = [(metodo_tabela(r["classe"], 140, est), r["métodos"], r["LCOM"] or "—",
+                        r["CBO"], r["tipos acoplados"] or "—")
                        for r in tabela_csv("classes.csv")]
             elementos.append(tabela_pdf(("Classe", "Mét.", "LCOM", "CBO", "Tipos acoplados"), classes,
-                                        [145, 38, 42, 35, 234], est))
+                                        [140, 34, 39, 33, 189], est))
         if parte.startswith("## 5."):
             amostra = []
             for r in tabela_csv("amostra.csv"):
-                first = " · ".join(f"{letra} {r[letra]}" for letra in "FIRST")
-                amostra.append((r["teste"], r["comportamento"], f'{r["locais"]} / {r["execuções Windows"]}',
-                                first, r["dublês e justificativa"]))
-            elementos.append(tabela_pdf(("Método", "Comportamento", "Assert. local / execução", "FIRST",
-                                         "Dublês e observações"), amostra, [96, 100, 59, 71, 168], est))
+                first = " · ".join(f"{letra} {r[letra]}" for letra in "FIRS") + " · T indet."
+                metodo = metodo_tabela(r["teste"], 177, est, r["comportamento"])
+                amostra.append((metodo, f'{r["locais"]} / {r["execuções Windows"]}',
+                                paragrafo(first, est["IndicadorFIRST"]), r["dublês e justificativa"]))
+            elementos.extend(markdown("Na tabela, «indet.» indica avaliação indeterminada.", est))
+            elementos.append(tabela_pdf(("Método e comportamento", "Asserções local / execução",
+                                         "FIRST", "Dublês e observações"),
+                                        amostra, [177, 56, 64, 138], est))
         if parte.startswith("## 6."):
             trecho = (PASTA / "refatoracao.md").read_text(encoding="utf-8")
             secoes = re.split(r"(?m)(?=^## )", trecho)[1:]
@@ -255,26 +388,39 @@ def relatorio(cobertura, imagens):
             linhas = [(f"{u} · {fase}", *linha_cobertura(cobertura, fase, u))
                       for u in ("Total", "winterm.py", "WinTerm.erase_line")
                       for fase in ("base", "pos")]
-            elementos.append(tabela_pdf(("Unidade e fase", "C0", "C1"), linhas, [178, 158, 158], est))
+            elementos.append(tabela_pdf(("Unidade e fase", "C0", "C1"), linhas, [161, 137, 137], est))
             elementos.append(Spacer(1, 12))
-            elementos.append(pdf_imagem(imagens["cobertura"]))
+            elementos.append(pdf_imagem(imagens["cobertura"], LARGURA_RELATORIO))
         if parte.startswith("## Bônus"):
-            elementos.append(pdf_imagem(imagens["mutação"]))
+            elementos.append(pdf_imagem(imagens["mutação"], LARGURA_RELATORIO))
     elementos.append(PageBreak())
+    elementos.append(titulo_sumario("Apêndice A – Complexidade por rotina", est))
     elementos.extend(markdown(
-        "## Apêndice A. Complexidade por rotina\n\n"
         "Inventário de declarações def no código de produção. A coluna da direita identifica "
         "as linhas de decisão e repete o número quando existem múltiplos pontos na mesma linha. "
         "As duas lambdas de fallback em win32.py ficam fora do inventário de declarações def.",
         est))
-    cc = [(r["arquivo"], r["linha"], r["unidade"], r["rotina"], r["CC"],
+    cc = [(r["arquivo"], r["linha"], r["unidade"], metodo_tabela(r["rotina"], 131, est), r["CC"],
            r["linhas de decisão (com multiplicidade)"] or "—") for r in tabela_csv("complexidade.csv")]
     elementos.append(tabela_pdf(("Arquivo", "Linha", "Unidade", "Método/função", "CC", "Decisões"),
-                                cc, [75, 32, 100, 126, 28, 133], est, margem=3))
+                                cc, [70, 38, 95, 131, 27, 74], est, margem=2))
     elementos.append(PageBreak())
+    elementos.append(titulo_sumario("Apêndice B – Reprodução dos resultados", est))
     reproducao = (PASTA / "reproducao.md").read_text(encoding="utf-8")
-    elementos.extend(markdown(reproducao.replace("# Reprodução", "## Apêndice B. Reprodução", 1), est))
-    salvar_pdf(PASTA / "relatorio-colorama.pdf", "Colorama · relatório acadêmico", elementos)
+    _, _, instrucoes = reproducao.partition("\n")
+    elementos.extend(markdown(re.sub(r"(?m)^## ", "### ", instrucoes), est))
+
+    def numerar_pagina(canvas, doc):
+        if doc.page >= 4:
+            canvas.setFont("Helvetica", 10)
+            canvas.setFillColor(colors.HexColor(CINZA))
+            canvas.drawRightString(A4[0] - 2 * cm, A4[1] - 2 * cm, str(doc.page - 1))
+
+    doc = DocumentoAcademico(str(PASTA / "relatorio-colorama.pdf"), pagesize=A4,
+                             title=TITULO_RELATORIO, author="; ".join(INTEGRANTES),
+                             topMargin=3 * cm, bottomMargin=2 * cm,
+                             leftMargin=3 * cm, rightMargin=2 * cm)
+    doc.multiBuild(elementos, onFirstPage=numerar_pagina, onLaterPages=numerar_pagina)
 
 
 def slide_texto(slide, texto, x, y, w, h, tamanho=23, cor=AZUL, bold=False, fonte="Arial"):
@@ -416,7 +562,17 @@ def slides(cobertura, imagens):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--somente-relatorio", action="store_true",
+                        help="usa os gráficos existentes e gera somente o relatório")
+    args = parser.parse_args()
     piramide, cobertura, mutacao = dados()
+    if args.somente_relatorio:
+        imagens = {"pirâmide": PASTA / "figuras/piramide.png",
+                   "cobertura": PASTA / "figuras/cobertura.png",
+                   "mutação": PASTA / "figuras/mutacao.png"}
+        relatorio(cobertura, imagens)
+        return
     imagens = figuras(piramide, cobertura, mutacao)
     relatorio(cobertura, imagens)
     est = estilos()

@@ -86,3 +86,13 @@ local e seu hash está registrado em evidencias/versao-e-escopo.txt.
 O par scripts/lista_testes.py e relatorio/testes.csv mantém o inventário
 preliminar dos 52 testes da versão fixa. A classificação e a amostra
 qualitativa usadas na entrega estão nas tabelas desta pasta.
+
+## Regeneração apenas do relatório
+
+O comando abaixo usa os gráficos e os dados existentes e atualiza apenas o
+PDF do relatório. O sumário é calculado automaticamente a partir da
+paginação final.
+
+```powershell
+& $pythonAcademico scripts/entregaveis_academicos.py --somente-relatorio
+```
