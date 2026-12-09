@@ -1,0 +1,12 @@
+﻿arquivo;linha;classe;métodos;P;Q;LCOM;CBO;tipos acoplados
+ansi.py;25;AnsiCodes;1;0;0;0;0;
+ansi.py;36;AnsiCursor;5;10;0;10;0;
+ansi.py;49;AnsiFore;0;0;0;;1;AnsiCodes
+ansi.py;71;AnsiBack;0;0;0;;1;AnsiCodes
+ansi.py;93;AnsiStyle;0;0;0;;1;AnsiCodes
+ansitowin32.py;16;StreamWrapper;9;19;17;2;2;builtins.AttributeError, builtins.ValueError
+ansitowin32.py;72;AnsiToWin32;12;43;23;20;7;AnsiBack, AnsiFore, AnsiStyle, StreamWrapper, WinColor, WinStyle, builtins.Exception
+win32.py;23;CONSOLE_SCREEN_BUFFER_INFO;1;0;0;0;4;ctypes.Structure, ctypes.wintypes.SMALL_RECT, ctypes.wintypes.WORD, ctypes.wintypes._COORD
+winterm.py;12;WinColor;0;0;0;;0;
+winterm.py;23;WinStyle;0;0;0;;0;
+winterm.py;28;WinTerm;14;74;17;57;2;WinStyle, ctypes.wintypes._COORD

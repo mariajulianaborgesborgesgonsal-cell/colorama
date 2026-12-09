@@ -1,0 +1,10 @@
+Processing ./sandbox/academico/pacotes/colorama-0.4.7.dev1-py3-none-any.whl
+Installing collected packages: colorama
+Successfully installed colorama-0.4.7.dev1
+0.4.7dev1
+./sandbox/academico/instalacao/Lib/site-packages/colorama/__init__.py
+
+
+Algorithm : SHA256
+Hash      : 6065D4CF26CF667A9202F076CFF988417A41F3432DD7744340EA306FF0B32C2E
+Path      : ./sandbox/academico/pacotes/colorama-0.4.7.dev1-py3-none-any.whl

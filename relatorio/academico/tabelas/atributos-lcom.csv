@@ -1,0 +1,43 @@
+﻿classe;método;atributos diretos
+AnsiCodes;__init__;
+AnsiCursor;UP;
+AnsiCursor;DOWN;
+AnsiCursor;FORWARD;
+AnsiCursor;BACK;
+AnsiCursor;POS;
+StreamWrapper;__init__;__convertor, __wrapped
+StreamWrapper;__getattr__;__wrapped
+StreamWrapper;__enter__;__wrapped
+StreamWrapper;__exit__;__wrapped
+StreamWrapper;__setstate__;__dict__
+StreamWrapper;__getstate__;__dict__
+StreamWrapper;write;__convertor
+StreamWrapper;isatty;__wrapped
+StreamWrapper;closed;__wrapped
+AnsiToWin32;__init__;autoreset, convert, on_stderr, stream, strip, win32_calls, wrapped
+AnsiToWin32;should_wrap;autoreset, convert, strip
+AnsiToWin32;get_win32_calls;convert
+AnsiToWin32;write;autoreset, convert, strip, wrapped
+AnsiToWin32;reset_all;convert, stream, strip, wrapped
+AnsiToWin32;write_and_convert;ANSI_CSI_RE
+AnsiToWin32;write_plain_text;wrapped
+AnsiToWin32;convert_ansi;convert
+AnsiToWin32;extract_params;
+AnsiToWin32;call_win32;on_stderr, win32_calls
+AnsiToWin32;convert_osc;ANSI_OSC_RE
+AnsiToWin32;flush;wrapped
+CONSOLE_SCREEN_BUFFER_INFO;__str__;dwCursorPosition, dwMaximumWindowSize, dwSize, srWindow, wAttributes
+WinTerm;__init__;_back, _default, _default_back, _default_fore, _default_style, _fore, _light, _style
+WinTerm;get_attrs;_back, _fore, _light, _style
+WinTerm;set_attrs;_back, _fore, _style
+WinTerm;reset_all;_default, _light
+WinTerm;fore;_default_fore, _fore, _light
+WinTerm;back;_back, _default_back, _light
+WinTerm;style;_default_style, _style
+WinTerm;set_console;
+WinTerm;get_position;
+WinTerm;set_cursor_position;
+WinTerm;cursor_adjust;
+WinTerm;erase_screen;
+WinTerm;erase_line;
+WinTerm;set_title;

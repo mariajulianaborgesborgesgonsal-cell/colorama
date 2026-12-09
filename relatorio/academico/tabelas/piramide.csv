@@ -1,0 +1,53 @@
+﻿arquivo;linha;classe;teste;nível;justificativa
+ansi_test.py;25;AnsiTest;testForeAttributes;unidade;constantes ANSI comparadas diretamente
+ansi_test.py;47;AnsiTest;testBackAttributes;unidade;constantes ANSI comparadas diretamente
+ansi_test.py;69;AnsiTest;testStyleAttributes;unidade;constantes ANSI comparadas diretamente
+ansitowin32_test.py;14;StreamWrapperTest;testIsAProxy;unidade;contrato do proxy com fluxo em memória ou dublês
+ansitowin32_test.py;19;StreamWrapperTest;testDelegatesWrite;unidade;contrato do proxy com fluxo em memória ou dublês
+ansitowin32_test.py;26;StreamWrapperTest;testDelegatesContext;unidade;contrato do proxy com fluxo em memória ou dublês
+ansitowin32_test.py;33;StreamWrapperTest;testProxyNoContextManager;unidade;contrato do proxy com fluxo em memória ou dublês
+ansitowin32_test.py;41;StreamWrapperTest;test_closed_shouldnt_raise_on_closed_stream;unidade;contrato do proxy com fluxo em memória ou dublês
+ansitowin32_test.py;47;StreamWrapperTest;test_closed_shouldnt_raise_on_detached_stream;unidade;contrato do proxy com fluxo em memória ou dublês
+ansitowin32_test.py;55;AnsiToWin32Test;testInit;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;64;AnsiToWin32Test;testStripIsTrueOnWindows;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;70;AnsiToWin32Test;testStripIsFalseOffWindows;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;76;AnsiToWin32Test;testWriteStripsAnsi;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;88;AnsiToWin32Test;testWriteDoesNotStripAnsi;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;112;AnsiToWin32Test;testWriteAutoresets;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;118;AnsiToWin32Test;testWriteAndConvertWritesPlainText;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;123;AnsiToWin32Test;testWriteAndConvertStripsAllValidAnsi;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;149;AnsiToWin32Test;testWriteAndConvertSkipsEmptySnippets;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;155;AnsiToWin32Test;testWriteAndConvertCallsWin32WithParamsAndCommand;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;172;AnsiToWin32Test;test_reset_all_shouldnt_raise_on_closed_orig_stdout;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;179;AnsiToWin32Test;test_wrap_shouldnt_raise_on_closed_orig_stdout;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;189;AnsiToWin32Test;test_wrap_shouldnt_raise_on_missing_closed_attr;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;197;AnsiToWin32Test;testExtractParams;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;211;AnsiToWin32Test;testCallWin32UsesLookup;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;224;AnsiToWin32Test;test_osc_codes;unidade;política ou processamento local do conversor com fluxos controlados
+ansitowin32_test.py;240;AnsiToWin32Test;test_native_windows_ansi;integração;conversor chama enable_vt_processing real com fronteira Win32 simulada
+initialise_test.py;41;InitTest;testInitWrapsOnWindows;integração;init monta o conversor e o proxy para os dois fluxos
+initialise_test.py;48;InitTest;testInitDoesntWrapOnEmulatedWindows;integração;init consulta o conversor, com a WinAPI simulada
+initialise_test.py;53;InitTest;testInitDoesntWrapOnNonWindows;integração;init e conversor preservam os fluxos em POSIX simulado
+initialise_test.py;58;InitTest;testInitDoesntWrapIfNone;unidade;init recebe fluxos ausentes e preserva None
+initialise_test.py;66;InitTest;testInitAutoresetOnWrapsOnAllPlatforms;integração;init e conversor instalam proxies nos fluxos
+initialise_test.py;71;InitTest;testInitWrapOffDoesntWrapOnWindows;unidade;wrap=False evita construção do conversor
+initialise_test.py;76;InitTest;testInitWrapOffIncompatibleWithAutoresetOn;unidade;validação de argumentos de init
+initialise_test.py;81;InitTest;testAutoResetPassedOn;unidade;init encaminha argumentos a construtor substituído
+initialise_test.py;89;InitTest;testAutoResetChangeable;unidade;init encaminha valores sucessivos a construtor substituído
+initialise_test.py;107;InitTest;testAtexitRegisteredOnlyOnce;integração;init inicializa os conversores reais e verifica o registro simulado
+initialise_test.py;125;JustFixWindowsConsoleTest;testJustFixWindowsConsole;integração;inicialização, conversor e proxy operam em conjunto
+isatty_test.py;14;IsattyTest;test_TTY;unidade;contrato isatty com fluxo em memória ou ambiente temporário
+isatty_test.py;20;IsattyTest;test_nonTTY;unidade;contrato isatty com fluxo em memória ou ambiente temporário
+isatty_test.py;26;IsattyTest;test_withPycharm;unidade;contrato isatty com fluxo em memória ou ambiente temporário
+isatty_test.py;31;IsattyTest;test_withPycharmTTYOverride;unidade;contrato isatty com fluxo em memória ou ambiente temporário
+isatty_test.py;36;IsattyTest;test_withPycharmNonTTYOverride;unidade;contrato isatty com fluxo em memória ou ambiente temporário
+isatty_test.py;41;IsattyTest;test_withPycharmNoneOverride;unidade;contrato isatty com fluxo em memória ou ambiente temporário
+isatty_test.py;48;IsattyTest;test_withPycharmStreamWrapped;integração;AnsiToWin32 cria StreamWrapper e o teste consulta o proxy
+winterm_test.py;12;WinTermTest;testInit;unidade;estado/atributos WinTerm com acesso Win32 substituído
+winterm_test.py;22;WinTermTest;testGetAttrs;integração;construtor de WinTerm lê atributos pela API real do Windows
+winterm_test.py;44;WinTermTest;testResetAll;unidade;estado/atributos WinTerm com acesso Win32 substituído
+winterm_test.py;63;WinTermTest;testFore;integração;construtor de WinTerm lê atributos reais antes de substituir set_console
+winterm_test.py;74;WinTermTest;testBack;integração;construtor de WinTerm lê atributos reais antes de substituir set_console
+winterm_test.py;85;WinTermTest;testStyle;integração;construtor de WinTerm lê atributos reais antes de substituir set_console
+winterm_test.py;96;WinTermTest;testSetConsole;unidade;estado/atributos WinTerm com acesso Win32 substituído
+winterm_test.py;111;WinTermTest;testSetConsoleOnStderr;unidade;estado/atributos WinTerm com acesso Win32 substituído

@@ -1,0 +1,64 @@
+Windows-11-10.0.26300-SP0 3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]
+stdout.isatty=True
+Colorama 0.4.7dev1 de ./sandbox/academico/final-e88a9a29815b44af80457790fb1028b3/mutacao-pos-8msna665/colorama/__init__.py
+testBackAttributes (colorama.tests.ansi_test.AnsiTest.testBackAttributes) ... ok
+testForeAttributes (colorama.tests.ansi_test.AnsiTest.testForeAttributes) ... ok
+testStyleAttributes (colorama.tests.ansi_test.AnsiTest.testStyleAttributes) ... ok
+testCallWin32UsesLookup (colorama.tests.ansitowin32_test.AnsiToWin32Test.testCallWin32UsesLookup) ... ok
+testExtractParams (colorama.tests.ansitowin32_test.AnsiToWin32Test.testExtractParams) ... ok
+testInit (colorama.tests.ansitowin32_test.AnsiToWin32Test.testInit) ... ok
+testStripIsFalseOffWindows (colorama.tests.ansitowin32_test.AnsiToWin32Test.testStripIsFalseOffWindows) ... ok
+testStripIsTrueOnWindows (colorama.tests.ansitowin32_test.AnsiToWin32Test.testStripIsTrueOnWindows) ... ok
+testWriteAndConvertCallsWin32WithParamsAndCommand (colorama.tests.ansitowin32_test.AnsiToWin32Test.testWriteAndConvertCallsWin32WithParamsAndCommand) ... ok
+testWriteAndConvertSkipsEmptySnippets (colorama.tests.ansitowin32_test.AnsiToWin32Test.testWriteAndConvertSkipsEmptySnippets) ... ok
+testWriteAndConvertStripsAllValidAnsi (colorama.tests.ansitowin32_test.AnsiToWin32Test.testWriteAndConvertStripsAllValidAnsi) ... ok
+testWriteAndConvertWritesPlainText (colorama.tests.ansitowin32_test.AnsiToWin32Test.testWriteAndConvertWritesPlainText) ... ok
+testWriteAutoresets (colorama.tests.ansitowin32_test.AnsiToWin32Test.testWriteAutoresets) ... ok
+testWriteDoesNotStripAnsi (colorama.tests.ansitowin32_test.AnsiToWin32Test.testWriteDoesNotStripAnsi) ... ok
+testWriteStripsAnsi (colorama.tests.ansitowin32_test.AnsiToWin32Test.testWriteStripsAnsi) ... ok
+test_native_windows_ansi (colorama.tests.ansitowin32_test.AnsiToWin32Test.test_native_windows_ansi) ... ok
+test_osc_codes (colorama.tests.ansitowin32_test.AnsiToWin32Test.test_osc_codes) ... ok
+test_reset_all_shouldnt_raise_on_closed_orig_stdout (colorama.tests.ansitowin32_test.AnsiToWin32Test.test_reset_all_shouldnt_raise_on_closed_orig_stdout) ... ok
+test_wrap_shouldnt_raise_on_closed_orig_stdout (colorama.tests.ansitowin32_test.AnsiToWin32Test.test_wrap_shouldnt_raise_on_closed_orig_stdout) ... ok
+test_wrap_shouldnt_raise_on_missing_closed_attr (colorama.tests.ansitowin32_test.AnsiToWin32Test.test_wrap_shouldnt_raise_on_missing_closed_attr) ... ok
+testDelegatesContext (colorama.tests.ansitowin32_test.StreamWrapperTest.testDelegatesContext) ... ok
+testDelegatesWrite (colorama.tests.ansitowin32_test.StreamWrapperTest.testDelegatesWrite) ... ok
+testIsAProxy (colorama.tests.ansitowin32_test.StreamWrapperTest.testIsAProxy) ... ok
+testProxyNoContextManager (colorama.tests.ansitowin32_test.StreamWrapperTest.testProxyNoContextManager) ... ok
+test_closed_shouldnt_raise_on_closed_stream (colorama.tests.ansitowin32_test.StreamWrapperTest.test_closed_shouldnt_raise_on_closed_stream) ... ok
+test_closed_shouldnt_raise_on_detached_stream (colorama.tests.ansitowin32_test.StreamWrapperTest.test_closed_shouldnt_raise_on_detached_stream) ... ok
+testAtexitRegisteredOnlyOnce (colorama.tests.initialise_test.InitTest.testAtexitRegisteredOnlyOnce) ... ok
+testAutoResetChangeable (colorama.tests.initialise_test.InitTest.testAutoResetChangeable) ... ok
+testAutoResetPassedOn (colorama.tests.initialise_test.InitTest.testAutoResetPassedOn) ... ok
+testInitAutoresetOnWrapsOnAllPlatforms (colorama.tests.initialise_test.InitTest.testInitAutoresetOnWrapsOnAllPlatforms) ... ok
+testInitDoesntWrapIfNone (colorama.tests.initialise_test.InitTest.testInitDoesntWrapIfNone) ... ok
+testInitDoesntWrapOnEmulatedWindows (colorama.tests.initialise_test.InitTest.testInitDoesntWrapOnEmulatedWindows) ... ok
+testInitDoesntWrapOnNonWindows (colorama.tests.initialise_test.InitTest.testInitDoesntWrapOnNonWindows) ... ok
+testInitWrapOffDoesntWrapOnWindows (colorama.tests.initialise_test.InitTest.testInitWrapOffDoesntWrapOnWindows) ... ok
+testInitWrapOffIncompatibleWithAutoresetOn (colorama.tests.initialise_test.InitTest.testInitWrapOffIncompatibleWithAutoresetOn) ... ok
+testInitWrapsOnWindows (colorama.tests.initialise_test.InitTest.testInitWrapsOnWindows) ... ok
+testJustFixWindowsConsole (colorama.tests.initialise_test.JustFixWindowsConsoleTest.testJustFixWindowsConsole) ... ok
+test_TTY (colorama.tests.isatty_test.IsattyTest.test_TTY) ... ok
+test_nonTTY (colorama.tests.isatty_test.IsattyTest.test_nonTTY) ... ok
+test_withPycharm (colorama.tests.isatty_test.IsattyTest.test_withPycharm) ... ok
+test_withPycharmNonTTYOverride (colorama.tests.isatty_test.IsattyTest.test_withPycharmNonTTYOverride) ... ok
+test_withPycharmNoneOverride (colorama.tests.isatty_test.IsattyTest.test_withPycharmNoneOverride) ... ok
+test_withPycharmStreamWrapped (colorama.tests.isatty_test.IsattyTest.test_withPycharmStreamWrapped) ... ok
+test_withPycharmTTYOverride (colorama.tests.isatty_test.IsattyTest.test_withPycharmTTYOverride) ... ok
+testEraseEntireLine (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseEntireLine) ... ok
+testEraseLineBeforeCursor (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseLineBeforeCursor) ... ok
+testEraseLineFromCursor (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseLineFromCursor) ... ok
+testEraseLineIgnoresInvalidMode (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseLineIgnoresInvalidMode) ... ok
+testBack (colorama.tests.winterm_test.WinTermTest.testBack) ... ok
+testFore (colorama.tests.winterm_test.WinTermTest.testFore) ... ok
+testGetAttrs (colorama.tests.winterm_test.WinTermTest.testGetAttrs) ... ok
+testInit (colorama.tests.winterm_test.WinTermTest.testInit) ... ok
+testResetAll (colorama.tests.winterm_test.WinTermTest.testResetAll) ... ok
+testSetConsole (colorama.tests.winterm_test.WinTermTest.testSetConsole) ... ok
+testSetConsoleOnStderr (colorama.tests.winterm_test.WinTermTest.testSetConsoleOnStderr) ... ok
+testStyle (colorama.tests.winterm_test.WinTermTest.testStyle) ... ok
+
+----------------------------------------------------------------------
+Ran 56 tests in 0.075s
+
+OK

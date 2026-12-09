@@ -1,0 +1,12 @@
+Enunciado: colorama.pdf
+SHA-256: 148ab00b27e6547b176b51d68d7c6538a9784087a981edfb52d300ae1c823dd0
+Páginas: 3
+Tag versao-analise: 841634ed2a0da5d5ac2d867db533da8131266cb2
+Linhas físicas de produção:
+__init__.py: 7
+ansi.py: 102
+ansitowin32.py: 277
+initialise.py: 117
+win32.py: 180
+winterm.py: 195
+Total: 878

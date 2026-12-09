@@ -1,0 +1,9 @@
+Código de produção coincide com o commit fixo, normalizando quebra de linha.
+Wheel instalada: 52 testes aprovados, importação a partir de site-packages.
+base: 52 testes, C0 382/519, C1 75/144
+pos: 56 testes, C0 398/519, C1 83/144
+base: 0/10 mutantes detectados
+pos: 9/10 mutantes detectados
+relatorio-colorama.pdf: 13 páginas · SHA-256 221691e484cd794c77f6c89ce3b01351cac48341c83e3cbff4b6f985605ab5ba
+roteiro-defesa.pdf: 2 páginas · SHA-256 f14144fdf3b218057fd8f6b4e486e1cc059ffa73b721b91c29c9fbd163fe9058
+apresentacao-colorama.pdf: 10 slides · SHA-256 5487add624cbfe0921901beb829c93e7e8987ed12f6c9036bbb8eed8ac164df2

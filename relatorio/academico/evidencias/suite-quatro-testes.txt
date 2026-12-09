@@ -1,0 +1,9 @@
+testEraseEntireLine (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseEntireLine) ... ok
+testEraseLineBeforeCursor (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseLineBeforeCursor) ... ok
+testEraseLineFromCursor (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseLineFromCursor) ... ok
+testEraseLineIgnoresInvalidMode (colorama.tests.winterm_test.WinTermEraseLineTest.testEraseLineIgnoresInvalidMode) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

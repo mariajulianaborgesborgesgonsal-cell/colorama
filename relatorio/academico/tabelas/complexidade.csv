@@ -1,0 +1,67 @@
+﻿arquivo;linha;unidade;rotina;CC;linhas de decisão (com multiplicidade)
+ansi.py;12;(função de módulo);code_to_chars;1;
+ansi.py;15;(função de módulo);set_title;1;
+ansi.py;18;(função de módulo);clear_screen;1;
+ansi.py;21;(função de módulo);clear_line;1;
+ansi.py;26;AnsiCodes;__init__;3;30, 31
+ansi.py;37;AnsiCursor;UP;1;
+ansi.py;39;AnsiCursor;DOWN;1;
+ansi.py;41;AnsiCursor;FORWARD;1;
+ansi.py;43;AnsiCursor;BACK;1;
+ansi.py;45;AnsiCursor;POS;1;
+ansitowin32.py;22;StreamWrapper;__init__;1;
+ansitowin32.py;28;StreamWrapper;__getattr__;1;
+ansitowin32.py;31;StreamWrapper;__enter__;1;
+ansitowin32.py;37;StreamWrapper;__exit__;1;
+ansitowin32.py;40;StreamWrapper;__setstate__;1;
+ansitowin32.py;43;StreamWrapper;__getstate__;1;
+ansitowin32.py;46;StreamWrapper;write;1;
+ansitowin32.py;49;StreamWrapper;isatty;6;51, 52, 52, 52, 56
+ansitowin32.py;62;StreamWrapper;closed;2;68
+ansitowin32.py;81;AnsiToWin32;__init__;10;96, 99, 101, 102, 103, 106, 107, 111, 112
+ansitowin32.py;121;AnsiToWin32;should_wrap;3;129, 129
+ansitowin32.py;131;AnsiToWin32;get_win32_calls;3;132, 132
+ansitowin32.py;175;AnsiToWin32;write;4;176, 176, 181
+ansitowin32.py;185;AnsiToWin32;reset_all;4;186, 188, 188
+ansitowin32.py;192;AnsiToWin32;write_and_convert;2;200
+ansitowin32.py;208;AnsiToWin32;write_plain_text;2;209
+ansitowin32.py;214;AnsiToWin32;convert_ansi;2;215
+ansitowin32.py;220;AnsiToWin32;extract_params;10;221, 222, 222, 223, 227, 227, 228, 230, 232
+ansitowin32.py;238;AnsiToWin32;call_win32;8;239, 240, 241, 247, 249, 251, 253
+ansitowin32.py;260;AnsiToWin32;convert_osc;5;261, 265, 266, 271
+ansitowin32.py;276;AnsiToWin32;flush;1;
+initialise.py;9;(função de módulo);_wipe_internal_state_for_tests;1;
+initialise.py;28;(função de módulo);reset_all;2;29
+initialise.py;33;(função de módulo);init;6;35, 35, 44, 49, 56
+initialise.py;61;(função de módulo);deinit;3;62, 64
+initialise.py;68;(função de módulo);just_fix_windows_console;7;71, 73, 75, 75, 83, 86
+initialise.py;92;(função de módulo);colorama_text;1;
+initialise.py;100;(função de módulo);reinit;3;101, 103
+initialise.py;107;(função de módulo);wrap_stream;3;108, 111
+win32.py;32;CONSOLE_SCREEN_BUFFER_INFO;__str__;1;
+win32.py;108;(função de módulo);_winapi_test;1;
+win32.py;114;(função de módulo);winapi_test;2;115
+win32.py;118;(função de módulo);GetConsoleScreenBufferInfo;1;
+win32.py;125;(função de módulo);SetConsoleTextAttribute;1;
+win32.py;129;(função de módulo);SetConsoleCursorPosition;4;132, 132, 138
+win32.py;147;(função de módulo);FillConsoleOutputCharacter;1;
+win32.py;157;(função de módulo);FillConsoleOutputAttribute;1;
+win32.py;167;(função de módulo);SetConsoleTitle;1;
+win32.py;170;(função de módulo);GetConsoleMode;2;173
+win32.py;177;(função de módulo);SetConsoleMode;2;179
+winterm.py;5;(função de módulo);get_osfhandle;1;
+winterm.py;30;WinTerm;__init__;1;
+winterm.py;42;WinTerm;get_attrs;1;
+winterm.py;45;WinTerm;set_attrs;1;
+winterm.py;50;WinTerm;reset_all;1;
+winterm.py;55;WinTerm;fore;3;56, 60
+winterm.py;66;WinTerm;back;3;67, 71
+winterm.py;77;WinTerm;style;2;78
+winterm.py;83;WinTerm;set_console;3;84, 87
+winterm.py;91;WinTerm;get_position;1;
+winterm.py;99;WinTerm;set_cursor_position;3;100, 105
+winterm.py;109;WinTerm;cursor_adjust;2;111
+winterm.py;117;WinTerm;erase_screen;6;122, 129, 132, 135, 145
+winterm.py;149;WinTerm;erase_line;5;154, 157, 160, 163
+winterm.py;174;WinTerm;set_title;1;
+winterm.py;178;(função de módulo);enable_vt_processing;5;179, 179, 191, 194

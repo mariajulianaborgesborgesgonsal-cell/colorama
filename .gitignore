@@ -6,6 +6,7 @@
 /build/
 /dist/
 /sandbox/
+/colorama.pdf
 /tags
 virtualenv
 
