@@ -1,5 +1,6 @@
 # Copyright Jonathan Hartley 2013. BSD 3-Clause license, see LICENSE file.
 import sys
+from types import SimpleNamespace
 from unittest import TestCase, main, skipUnless
 from unittest.mock import Mock, patch
 
@@ -121,6 +122,54 @@ class WinTermTest(TestCase):
             mockWin32.SetConsoleTextAttribute.call_args,
             ((mockWin32.STDERR, term.get_attrs()), {})
         )
+
+
+@patch('colorama.winterm.win32')
+class WinTermEraseLineTest(TestCase):
+
+    def make_term(self, mock_win32):
+        mock_win32.STDOUT = -11
+        mock_win32.STDERR = -12
+        mock_win32.COORD.side_effect = lambda x, y: (x, y)
+        cursor = SimpleNamespace(X=12, Y=5)
+        mock_win32.GetConsoleScreenBufferInfo.return_value = SimpleNamespace(
+            dwSize=SimpleNamespace(X=80, Y=24),
+            dwCursorPosition=cursor,
+            wAttributes=7,
+        )
+        term = WinTerm()
+        mock_win32.GetConsoleScreenBufferInfo.reset_mock()
+        return term, cursor
+
+    def assert_erased(self, mock_win32, stream, cells, start):
+        mock_win32.GetConsoleScreenBufferInfo.assert_called_once_with(stream)
+        mock_win32.FillConsoleOutputCharacter.assert_called_once_with(
+            stream, ' ', cells, start,
+        )
+        mock_win32.FillConsoleOutputAttribute.assert_called_once_with(
+            stream, 7, cells, start,
+        )
+
+    def testEraseLineFromCursor(self, mock_win32):
+        term, cursor = self.make_term(mock_win32)
+        term.erase_line()
+        self.assert_erased(mock_win32, -11, 68, cursor)
+
+    def testEraseLineBeforeCursor(self, mock_win32):
+        term, _ = self.make_term(mock_win32)
+        term.erase_line(1, on_stderr=True)
+        self.assert_erased(mock_win32, -12, 12, (0, 5))
+
+    def testEraseEntireLine(self, mock_win32):
+        term, _ = self.make_term(mock_win32)
+        term.erase_line(2)
+        self.assert_erased(mock_win32, -11, 80, (0, 5))
+
+    def testEraseLineIgnoresInvalidMode(self, mock_win32):
+        term, _ = self.make_term(mock_win32)
+        term.erase_line(3)
+        mock_win32.FillConsoleOutputCharacter.assert_not_called()
+        mock_win32.FillConsoleOutputAttribute.assert_not_called()
 
 
 if __name__ == '__main__':
