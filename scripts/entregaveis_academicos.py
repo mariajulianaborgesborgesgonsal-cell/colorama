@@ -478,7 +478,10 @@ def slides(cobertura, imagens):
                 "BSD-3-Clause · projeto aberto de terceiros\n"
                 "6 arquivos de produção · 878 linhas físicas\n"
                 "Tag versao-analise · versão 0.4.7dev1", 0.75, 1.7, 11.8, 3.2)
-    slide_texto(s, "841634ed2a0da5d5ac2d867db533da8131266cb2", 0.75, 5.35, 11, 0.65,
+    slide_texto(s, "IFPI · Campus Picos · Análise e Desenvolvimento de Sistemas\n"
+                "Maria Juliana Borges · Evelyn Barbosa · Yasmin Rodrigues",
+                0.75, 4.65, 11.8, 0.9, 17)
+    slide_texto(s, "841634ed2a0da5d5ac2d867db533da8131266cb2", 0.75, 5.85, 11, 0.65,
                 19, VERDE, fonte="Consolas")
 
     s = slide("Build e suíte de referência", "1:00–2:15",
@@ -541,14 +544,19 @@ def slides(cobertura, imagens):
               "Mostre os quatro cenários e o stub de buffer. C0 sobe 3,08 p.p. e C1 sobe 5,56 p.p. "
               "Os 56 testes passaram. Explique o escopo da WinAPI simulada.")
     imagem(s, "cobertura", largura=8.2)
-    slide_texto(s, "56 testes aprovados\n\nerase_line\n16/16 comandos\n8/8 saídas\n\n"
-                "Modos 0, 1 e 2\nModo inválido", 9.12, 1.8, 3.7, 4.8, 18)
+    c0_base, c1_base = linha_cobertura(cobertura, "base", "Total")
+    c0_pos, c1_pos = linha_cobertura(cobertura, "pos", "Total")
+    slide_texto(s, "56 testes aprovados\n\n"
+                f"C0  {c0_base.split()[-1]} → {c0_pos.split()[-1]}\n"
+                f"C1  {c1_base.split()[-1]} → {c1_pos.split()[-1]}\n\n"
+                "erase_line\n16/16 comandos · 8/8 saídas\n"
+                "Modos 0, 1, 2 e inválido", 9.12, 1.8, 3.7, 4.8, 17)
 
     s = slide("Mutação dirigida em erase_line", "12:30–14:00",
               "M03 troca 68 por 80 e falha. M10 é equivalente para modos inteiros. "
               "O escore bruto é 9/10. Sem o equivalente documentado é 9/9 na amostra.")
     imagem(s, "mutação")
-    slide_texto(s, "M03: 68 → 80\nDetectado pelo teste do cursor\n\n"
+    slide_texto(s, "0/10 antes · 9/10 depois\n\nM03: 68 → 80\nDetectado pelo teste do cursor\n\n"
                 "M10: equivalente\nSobrevive no domínio inteiro", 9.1, 1.75, 3.8, 4.0, 18)
 
     s = slide("Da lacuna de cobertura ao poder de detecção", "14:00–14:30",
@@ -556,8 +564,9 @@ def slides(cobertura, imagens):
     slide_texto(s, "A cobertura revelou um método inteiro sem exercício.\n"
                 "Quatro testes verificaram as decisões e os argumentos.\n"
                 "Nove mutantes foram detectados pela suíte ampliada.", 0.75, 1.85, 11.7, 3.65, 26)
-    slide_texto(s, "Evidências em relatorio/academico · comandos em reproducao.md",
-                0.75, 5.75, 11.7, 0.5, 17, VERDE)
+    slide_texto(s, "Pendências: confirmação da reserva e validação das fórmulas com o professor.\n"
+                "Evidências em relatorio/academico · comandos em reproducao.md",
+                0.75, 5.4, 11.7, 1.12, 17, VERDE)
     prs.save(PASTA / "apresentacao-colorama.pptx")
 
 
